@@ -1,0 +1,7 @@
+Mediabunny 1.66.7
+Copyright (c) 2026-present, Vanilagy and contributors
+License  Mozilla Public License 2.0 (see Mediabunny-LICENSE.txt)
+Bundled file  mediabunny.mjs is the unmodified dist/bundles/mediabunny.min.mjs.
+The corresponding source is available in the src directory of the upstream package.
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.7.tgz
+SHA-512 (Base64)  5/3j+YXAq0/SfF8jkaCNC9GMoukCGe/hPZxlzGYDubp275Tn3SE8OqfvcESXc5eWCEMBISYz8rSDXCUzfjEJiA==

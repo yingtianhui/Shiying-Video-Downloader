@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾影 · 网页视频下载</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="popup.css">
+<script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+<header>
+  <img src="icon48.png" alt="" width="36" height="36">
+  <div class="brand"><h1>拾影</h1><div id="site" class="sub">当前网页</div></div>
+  <button id="refresh" class="light"><svg viewBox="0 0 24 24"><path d="M21 11a9 9 0 1 0-2.4 7M21 4v7h-7"/></svg>重新扫描</button>
+</header>
+<section class="prefs"><label>画质偏好 <select id="pref"></select></label><button id="manage">下载管理器 ↗</button></section>
+<main>
+  <div class="line"><h2>视频资源 <span id="count">0</span></h2><span class="sub" id="hint"></span></div>
+  <div id="list"></div>
+  <div id="empty" role="status">
+    <svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="29" rx="7"/><path d="m20 17 11 6.5L20 30z"/></svg>
+    <h2 id="message">正在扫描当前页…</h2><div id="reason"></div>
+  </div>
+  <details id="frames" hidden><summary>扫描嵌入的播放器</summary><p>仅授权你信任的播放器域名。授权后如弹窗关闭，请重新打开拾影。</p><div id="origins"></div></details>
+  <div id="notice" role="status" hidden></div>
+</main>
+
+<footer><label><input type="checkbox" id="all">全选</label>
+<button id="draft">加入队列</button><button class="go" id="batch">批量下载</button></footer>
+<template id="entry">
+  <article>
+    <div class="row">
+      <input type="checkbox" class="pick" aria-label="选择此视频">
+      <button class="preview" aria-label="视频预览" title="预览"><span>▶</span></button>
+      <div class="brand"><input class="filename" type="text" maxlength="58" aria-label="文件名，不含后缀" dir="auto"><div class="domain"></div></div>
+    </div>
+    <div class="actions">
+      <div class="tags"></div>
+      <button class="copy">复制链接</button>
+      <button class="go">下载</button>
+    </div>
+  </article>
+</template>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载管理器 · 拾影</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="manager.css">
+<script type="module" src="manager.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="actions"><img src="icon48.png" width="35" height="35" alt=""><h1>拾影</h1><span class="version">2.1</span></div>
+  <div class="actions prefs">
+    <label>默认画质 <select id="defaultQuality"></select></label>
+    <label><input type="checkbox" id="remux" checked>TS 自动转 MP4</label>
+    <label>分段并发 <select id="threads" title="每个分段视频同时下载的分段数"></select></label>
+    <label title="为 16 MB 以上、支持分块读取的稳定直链启用并发，会请求视频来源权限"><input type="checkbox" id="parallelDirect">直链加速</label>
+  </div>
+</div></header>
+<main class="wrap">
+<div class="row intro">
+ <div><h2>下载管理器</h2><p id="summary">可同时处理 2 个任务</p></div>
+ <button id="start" class="go">开始全部</button>
+</div>
+<div class="destination row">
+  <div class="actions path"><svg viewBox="0 0 24 24"><path d="M3 6V4h6l2 3h10v13H3V6zm0 4h18"/></svg><span id="location"></span></div>
+  <div class="actions"><button id="reauth" hidden>重新授权</button><button id="folder">选择文件夹</button><button id="forget" hidden>恢复默认</button></div>
+</div>
+<div class="row strip">
+ <div class="actions" id="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="waiting">待下载</button><button data-filter="active">进行中</button><button data-filter="done">已完成</button></div>
+ <button id="clear">清除已完成</button>
+</div>
+<section id="empty"><img src="icon128.png" width="54" height="54" alt=""><h3>这里还没有任务</h3><p>打开视频网页，点击拾影，勾选视频后加入队列。</p></section>
+<section id="tasks"></section>
+<div id="status" role="status"></div>
+<p class="help">请保留此页直至任务完成。网页临时文件使用浏览器下载目录。仅下载你有权保存的内容。</p>
+</main>
+<dialog id="viewer"><div class="row"><h3 id="caption"></h3><button id="close">关闭</button></div>
+<video controls playsinline preload="metadata" id="player" referrerpolicy="no-referrer"></video><p id="videoNote"></p></dialog>
+<dialog id="art"><div class="row"><h3 id="artName">视频封面</h3><button id="closeArt">关闭</button></div><img id="artwork" referrerpolicy="no-referrer" alt="视频封面"></dialog>
+<template id="item">
+<article>
+<div class="body">
+ <div class="artBox"><button class="poster" title="预览视频" aria-label="预览视频"><span>▶</span></button><button class="zoom" title="查看封面" aria-label="查看封面">⤢</button></div>
+ <div class="content">
+  <div class="row">
+    <input class="filename" type="text" maxlength="58" placeholder="输入文件名" aria-label="文件名，不含后缀">
+    <span class="badge"></span>
+  </div>
+  <div class="meta actions"><b class="tag"></b><span class="host clip"></span><span class="desc clip"></span></div>
+  <progress max="1" value="0"></progress>
+  <div class="row stats"><span class="detail"></span><span class="eta"></span><b class="pct"></b></div>
+ </div>
+ <div class="controls">
+  <select class="quality" aria-label="任务画质"></select>
+  <div class="actions"><button class="primary go">开始</button><button class="remove">移除</button></div>
+ </div>
+</div>
+<div class="permission" hidden><div class="origins"></div><button>授权并继续</button></div>
+</article>
+</template>
+</body>
+</html>

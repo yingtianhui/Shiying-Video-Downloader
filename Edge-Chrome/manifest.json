@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "拾影 · 网页视频下载",
+  "version": "2.1.0",
+  "description": "预览、命名并批量下载网页视频。独立管理器支持画质偏好、HLS 和 DASH 点播、音视频合并与 MP4 转封装。",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "拾影 · 扫描当前页",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "minimum_chrome_version": "120"
+}
